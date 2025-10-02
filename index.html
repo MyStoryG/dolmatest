@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>돌마 - 돌마 고등학교 생기부 분석 서비스</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+        :root {
+            --primary-color: #4a90e2;
+            --background-color: #f4f7f9;
+            --text-color: #333;
+            --white-color: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --option-hover-color: #e0eafc;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            text-align: center;
+            background-color: var(--white-color);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            max-width: 800px;
+            width: 90%;
+            animation: fadeIn 1s ease-in-out;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .slogan {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .description {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .start-button, .restart-button {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        .start-button:hover, .restart-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.5);
+        }
+        
+        .question-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-button {
+            background-color: var(--white-color);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 20px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-button:hover {
+            background-color: var(--option-hover-color);
+            transform: translateY(-2px);
+        }
+        
+        .result-title {
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .result-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .result-list li {
+            background-color: #f9f9f9;
+            border-left: 5px solid var(--primary-color);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: 500;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 30px 20px; }
+            .slogan { font-size: 2em; }
+            .question-title { font-size: 1.5em; }
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Start Page -->
+        <div id="start-page" class="page active">
+            <img src="https://i.namu.wiki/i/REVTVxbJtTHMTaoDY0k71kVukX64ZArrl2aQbFVkko_GQ03Y5QIJlJVBY-5RALcPAxSL-bM78EzGIsXJ7GkQhA.webp" alt="돌마고등학교 로고" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+            <h1 class="slogan"><span style="color: #ff6347;">생기부 정리?</span> <br>이제 버튼 하나로 끝.</h1>
+            <p class="description">
+                간단한 질문에 답하고, 내게 꼭 맞는 교내 활동을 추천받으세요.
+            </p>
+            <button id="start-btn" class="start-button">시작하기</button>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz-page" class="page">
+            <h2 id="question-title" class="question-title"></h2>
+            <div id="options-grid" class="options-grid"></div>
+        </div>
+
+        <!-- Result Page -->
+        <div id="result-page" class="page">
+            <h2 class="result-title">추천 활동</h2>
+            <ul id="result-list" class="result-list"></ul>
+            <button id="restart-btn" class="restart-button">다시 시작하기</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+            'start': {
+                question: 'Q1. 돌마고 몇학년에 재학중이신가요?',
+                options: { '1': '1학년', '2': '2학년', '3': '3학년' },
+                next: (answer) => (answer === '1' || answer === '2') ? 'q1_1' : 'q3_1'
+            },
+            'q1_1': {
+                question: '어떤 계열에 관심을 갖고 계신가요?',
+                options: { '1': '이과', '2': '문과', '3': '예체능', '4': '통합' },
+                next: (answer) => {
+                    if (answer === '1') return 'q1_2';
+                    if (answer === '2') return 'q2_1';
+                    if (answer === '3') return 'q1_1_3';
+                    if (answer === '4') return 'result_integrated_1_2';
+                }
+            },
+            'q1_2': {
+                question: '어떤 전공 분야에 관심을 갖고 계신가요?',
+                options: { '1': '물화생지', '2': '컴퓨터 공학' },
+                next: (answer) => (answer === '1') ? 'result_science_1' : 'result_cs_1'
+            },
+            'q2_1': {
+                question: '어떤 전공 분야에 관심을 갖고 계신가요?',
+                options: { '1': '마케팅, 경영, 경제', '2': '인문' },
+                next: (answer) => (answer === '1') ? 'result_business_1' : 'result_humanities_1'
+            },
+            'q1_1_3': {
+                question: '어떤 전공 분야에 관심을 갖고 계신가요?',
+                options: { '1': '음악', '2': '미술' },
+                next: (answer) => (answer === '1') ? 'result_music_1' : 'result_art_1'
+            },
+            'q3_1': {
+                question: '어떤 계열에 관심을 갖고 계신가요?',
+                options: { '1': '이과', '2': '문과', '3': '예체능', '4': '통합' },
+                next: (answer) => {
+                    if (answer === '1') return 'q3_2';
+                    if (answer === '2') return 'q3_3';
+                    if (answer === '3') return 'q3_4';
+                    if (answer === '4') return 'result_integrated_3';
+                }
+            },
+            'q3_2': {
+                question: '어떤 전공 분야에 관심을 갖고 계신가요?',
+                options: { '1': '물화생지', '2': '컴퓨터 공학' },
+                next: (answer) => (answer === '1') ? 'result_science_3' : 'result_cs_3'
+            },
+            'q3_3': {
+                question: '어떤 전공 분야에 관심을 갖고 계신가요?',
+                options: { '1': '마케팅, 경영, 경제', '2': '인문' },
+                next: (answer) => (answer === '1') ? 'result_business_3' : 'result_humanities_3'
+            },
+            'q3_4': {
+                question: '어떤 전공 분야에 관심을 갖고 계신가요?',
+                options: { '1': '음악', '2': '미술' },
+                next: (answer) => (answer === '1') ? 'result_music_3' : 'result_art_3'
+            }
+        };
+
+        const results = {
+            'result_science_1': ['사이언스 포럼', 'MBL 캠프', '과학 캠프', '적정기술 캠프', '인공지능(AI) 캠프', '천문 캠프'],
+            'result_cs_1': ['MBL 캠프', '적정기술 캠프', '인공지능(AI) 캠프'],
+            'result_business_1': ['학생예산정책제안제 (경영)', '내가 만드는 드림스쿨 디자인 (마케팅)', '내일의 카피라이터(마케팅)', '경제 경영 포럼(경영 경제)'],
+            'result_humanities_1': ['인문학 독서 캠프', '교실 속 작은 철학자', '내일의 카피라이터', '책으로 보는 세상'],
+            'result_music_1': ['나도 뮤지션'],
+            'result_art_1': ['미술 재능 엿보기', '내가 만드는 드림스쿨 디자인'],
+            'result_integrated_1_2': ['융합세션(권장)', '주제 탐구 학술 활동(권장)', '글로벌 이슈 모의 캠프', '뉴스 속 세상 읽기', '나만의 서재'],
+            'result_science_3': ['사이언스 포럼', 'MBL 캠프', '과학 캠프', '적정기술 캠프', '천문 캠프'],
+            'result_cs_3': ['MBL 캠프', '적정기술 캠프'],
+            'result_business_3': ['학생예산정책제안제 (경영)', '내가 만드는 드림스쿨 디자인 (마케팅)', '경제 경영 포럼(경영 경제)'],
+            'result_humanities_3': ['인문학 독서 캠프', '교실 속 작은 철학자', '책으로 보는 세상'],
+            'result_music_3': ['나도 뮤지션'],
+            'result_art_3': ['미술 재능 엿보기', '내가 만드는 드림스쿨 디자인'],
+            'result_integrated_3': ['융합세션(권장)', '글로벌 이슈 모의 캠프', '뉴스 속 세상 읽기', '나만의 서재']
+        };
+
+        let currentQuestionId = 'start';
+
+        const startPage = document.getElementById('start-page');
+        const quizPage = document.getElementById('quiz-page');
+        const resultPage = document.getElementById('result-page');
+        const startBtn = document.getElementById('start-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const questionTitle = document.getElementById('question-title');
+        const optionsGrid = document.getElementById('options-grid');
+        const resultList = document.getElementById('result-list');
+
+        function showPage(page) {
+            startPage.classList.remove('active');
+            quizPage.classList.remove('active');
+            resultPage.classList.remove('active');
+            page.classList.add('active');
+        }
+
+        function showQuestion(questionId) {
+            const questionData = quizData[questionId];
+            if (!questionData) return;
+
+            currentQuestionId = questionId;
+            questionTitle.textContent = questionData.question;
+            optionsGrid.innerHTML = '';
+
+            for (const key in questionData.options) {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = questionData.options[key];
+                button.onclick = () => handleAnswer(key);
+                optionsGrid.appendChild(button);
+            }
+            showPage(quizPage);
+        }
+
+        function handleAnswer(answer) {
+            const nextId = quizData[currentQuestionId].next(answer);
+            if (results[nextId]) {
+                showResult(nextId);
+            } else {
+                showQuestion(nextId);
+            }
+        }
+
+        function showResult(resultId) {
+            const resultData = results[resultId];
+            resultList.innerHTML = '';
+            resultData.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                resultList.appendChild(li);
+            });
+            showPage(resultPage);
+        }
+
+        startBtn.addEventListener('click', () => showQuestion('start'));
+        restartBtn.addEventListener('click', () => {
+            currentQuestionId = 'start';
+            showPage(startPage);
+        });
+
+    </script>
+</body>
+</html>
