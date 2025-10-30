@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동아리 추천</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="question-container">
+            <div class="start-buttons">
+                <button id="start-btn">동아리 추천 시작</button>
+                <button id="show-all-clubs-btn">전체 동아리 보기</button>
+            </div>
+        </div>
+
+        <!-- Q1 -->
+        <div id="q1" class="question-container hidden">
+            <h2>Q1. 어떤 계열에 관심이 있나요?</h2>
+            <div class="options">
+                <label><input type="radio" name="q1" value="문과"> 문과</label>
+                <label><input type="radio" name="q1" value="이과"> 이과</label>
+                <label><input type="radio" name="q1" value="예체능"> 예체능</label>
+                <label><input type="radio" name="q1" value="융합"> 융합</label>
+            </div>
+            <button class="next-btn" data-next="q1">다음</button>
+        </div>
+
+        <!-- Q1-1 (문과) -->
+        <div id="q1-1" class="question-container hidden">
+            <h2>Q1-1. 어떤 전공 분야에 관심이 있나요?</h2>
+            <div class="options">
+                <label><input type="radio" name="q1-1" value="사회"> 사회</label>
+                <label><input type="radio" name="q1-1" value="경제·경영"> 경제·경영</label>
+                <label><input type="radio" name="q1-1" value="독서·토론,문학"> 독서·토론,문학</label>
+            </div>
+            <button class="prev-btn">뒤로</button>
+            <button class="next-btn" data-next="q1-1">다음</button>
+        </div>
+
+        <!-- Q2-1 (이과) -->
+        <div id="q2-1" class="question-container hidden">
+            <h2>Q2-1. 어떤 전공 분야에 관심이 있나요?</h2>
+            <div class="options">
+                <label><input type="radio" name="q2-1" value="실험·탐구"> 실험·탐구</label>
+                <label><input type="radio" name="q2-1" value="코딩·AI"> 코딩·AI</label>
+            </div>
+            <button class="prev-btn">뒤로</button>
+            <button class="next-btn" data-next="q2-1">다음</button>
+        </div>
+
+        <!-- Q3-1 (예체능) -->
+        <div id="q3-1" class="question-container hidden">
+            <h2>Q3-1. 어떤 전공 분야에 관심이 있나요?</h2>
+            <div class="options">
+                <label><input type="radio" name="q3-1" value="미술·디자인"> 미술·디자인</label>
+                <label><input type="radio" name="q3-1" value="미용"> 미용</label>
+                <label><input type="radio" name="q3-1" value="체육활동"> 체육활동</label>
+                <label><input type="radio" name="q3-1" value="방송"> 방송</label>
+            </div>
+            <button class="prev-btn">뒤로</button>
+            <button class="next-btn" data-next="q3-1">다음</button>
+        </div>
+        
+        <!-- Q4-1 (융합) -->
+        <div id="q4-1" class="question-container hidden">
+            <h2>Q4-1. 어떤 형태의 활동을 선호하나요?</h2>
+            <div class="options">
+                <label><input type="radio" name="q4-1" value="토론·이슈탐구"> 토론·이슈탐구</label>
+                <label><input type="radio" name="q4-1" value="교육·창의활동"> 교육·창의활동</label>
+            </div>
+            <button class="prev-btn">뒤로</button>
+            <button class="next-btn" data-next="q4-1">다음</button>
+        </div>
+
+        <!-- Result -->
+        <div id="result" class="question-container hidden">
+            <h2>이런 동아리는 어떤가요?</h2>
+            <p id="result-text"></p>
+            <button class="prev-btn">뒤로</button>
+        </div>
+
+        <!-- All Clubs List -->
+        <div id="all-clubs-list" class="question-container hidden">
+            <h2>전체 동아리</h2>
+            <div id="club-buttons-container"></div>
+            <button class="prev-btn">뒤로</button>
+        </div>
+
+        <!-- Club Detail -->
+        <div id="club-detail" class="question-container hidden">
+            <h2 id="club-detail-name"></h2>
+            <div id="club-detail-content"></div>
+            <button class="prev-btn">뒤로</button>
+        </div>
+    </div>
+    <script src="script2.js"></script>
+</body>
+</html>
